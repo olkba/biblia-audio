@@ -83,6 +83,18 @@
       const savedTime = parseFloat(localStorage.getItem('biblia_time') || '0');
       if (savedTime > 0) audio.currentTime = savedTime;
     }
+	const errBox = document.createElement('div');
+errBox.style.cssText = 'font-size:0.75rem;color:#c00;margin-top:4px;word-break:break-all;';
+document.querySelector('.player-bar').appendChild(errBox);
+
+audio.addEventListener('error', () => {
+  const code = audio.error ? audio.error.code : 'neznámy';
+  errBox.textContent = 'Chyba audio (' + code + ') pri URL: ' + audio.src;
+});
+
+audio.addEventListener('playing', () => {
+  errBox.textContent = '';
+});
   </script>
 </body>
 </html>
