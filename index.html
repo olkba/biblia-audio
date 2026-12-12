@@ -63,7 +63,7 @@
       localStorage.setItem('biblia_idx', idx);
       const ch = CHAPTERS[idx];
       nowPlayingEl.textContent = ch.folder + ' – ' + ch.title;
-      audio.src = 'https://lh3.googleusercontent.com/d/' + ch.id;
+      audio.src = 'https://drive.google.com/uc?export=download&id=' + ch.id;
       renderList();
       if (autoplay) audio.play();
     }
